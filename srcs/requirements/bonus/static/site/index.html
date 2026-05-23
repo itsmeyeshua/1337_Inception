@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Miley Cyrus · Fan Page</title>
+  <style>
+    :root {
+      --bg: #f6efe9;
+      --bg-2: #efe6de;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: #ffffff;
+      --text: #241b22;
+      --muted: #665864;
+      --accent: #c86b8d;
+      --accent-2: #8b6bbf;
+      --accent-soft: rgba(200, 107, 141, 0.12);
+      --border: rgba(36, 27, 34, 0.10);
+      --shadow: 0 18px 45px rgba(63, 43, 54, 0.12);
+      --radius: 24px;
+      --radius-lg: 32px;
+      --transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(200, 107, 141, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(139, 107, 191, 0.10), transparent 35%),
+        linear-gradient(145deg, var(--bg) 0%, var(--bg-2) 100%);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 0;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(30, 18, 25, 0.45), rgba(20, 12, 18, 0.65)),
+        url('./img/2000x1375.jpg') center / cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-lg);
+      padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 48px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 28px;
+      backdrop-filter: blur(2px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 1.4px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 16px auto 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      font-weight: 450;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      justify-content: center;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      flex: 1 1 300px;
+      background: linear-gradient(135deg, var(--surface), rgba(255, 255, 255, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 30px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card.full-width {
+      flex: 0 0 100%;
+    }
+
+    .card.half {
+      flex: 0 0 calc(50% - 12px);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      font-weight: 650;
+      background: linear-gradient(125deg, var(--text), var(--accent-2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .card p {
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    .highlight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .highlight-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(36, 27, 34, 0.08);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .highlight-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .highlight-list strong {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .quote {
+      margin: 18px 0 0;
+      padding: 18px 22px;
+      background: var(--accent-soft);
+      border-radius: 20px;
+      color: var(--text);
+      font-style: normal;
+      font-weight: 480;
+      font-size: 0.95rem;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 4px 16px 4px;
+      scrollbar-width: thin;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gallery-grid::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .gallery-grid::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+    }
+
+    .gallery-grid::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    .album-item {
+      flex: 0 0 auto;
+      width: 210px;
+      scroll-snap-align: start;
+      transition: transform 0.2s ease;
+    }
+
+    .album-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid rgba(36, 27, 34, 0.12);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s;
+      background: #f1ebe6;
+    }
+
+    .album-item img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .album-item p {
+      text-align: center;
+      margin-top: 12px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-weight: 550;
+      font-size: 0.9rem;
+      letter-spacing: -0.2px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .photo-grid img {
+      flex: 1 1 180px;
+      min-width: 140px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid rgba(36, 27, 34, 0.08);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(0.98);
+      filter: brightness(0.97);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 16px 0;
+      border-top: 1px solid rgba(36, 27, 34, 0.08);
+    }
+
+    @media (max-width: 800px) {
+      .album-item {
+        width: 180px;
+      }
+      .gallery-grid {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 20px);
+        padding-top: 18px;
+      }
+
+      header {
+        border-radius: 28px;
+        padding: 42px 20px;
+      }
+
+      .tag-row {
+        gap: 6px;
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+      }
+
+      main {
+        gap: 20px;
+      }
+
+      .card {
+        border-radius: 28px;
+      }
+
+      .card.half {
+        flex: 0 0 100%;
+      }
+
+      .album-item {
+        width: 162px;
+      }
+
+      .gallery-grid {
+        gap: 14px;
+        padding-bottom: 12px;
+      }
+
+      .album-item p {
+        font-size: 0.8rem;
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .album-item {
+        width: 145px;
+      }
+
+      .gallery-grid {
+        gap: 12px;
+      }
+
+      .album-item img {
+        border-radius: 18px;
+      }
+
+      .photo-grid img {
+        min-width: 120px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .album-item {
+        width: 132px;
+      }
+    }
+
+    .card ul, .card .quote {
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✨ fan celebration ✨</div>
+      <h1>Miley Cyrus</h1>
+      <p class="subtitle">
+        A bold artist, a fearless voice, and a journey of reinvention, 
+        from Disney star to rock-infused pop icon.
+      </p>
+      <div class="tag-row" aria-label="miley highlights">
+        <span class="tag">Singer</span>
+        <span class="tag">Songwriter</span>
+        <span class="tag">Actress</span>
+        <span class="tag">Pop Icon</span>
+        <span class="tag">Rock Edge</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card half">
+        <h2>About Miley</h2>
+        <p>
+          Miley Cyrus (born Destiny Hope Cyrus) grew into one of the most fluid, genre-defying artists of her generation. 
+          From starring in <em>Hannah Montana</em> to releasing gritty rock-infused albums, she never stopped evolving. 
+          Her ability to shape-shift, from country roots to pop maximalism, then into raw, nostalgic rock, proves 
+          her authentic artistry.
+        </p>
+        <p>
+          What makes Miley unforgettable is her emotional honesty: she has openly discussed mental health, 
+          vocal transformations, sobriety, and her deep love for animals, making her an icon of resilience and 
+          self-acceptance.
+        </p>
+      </section>
+
+      <section class="card half">
+        <h2>Career Highlights</h2>
+        <ul class="highlight-list">
+          <li><strong>Disney Era:</strong> Global fame as <em>Hannah Montana</em> (2006–2011).</li>
+          <li><strong>“Bangerz” Revolution:</strong> Reinvented pop culture with edgy visuals and #1 singles.</li>
+          <li><strong>Rock Reinvention:</strong> <em>Plastic Hearts</em> (2020), critically acclaimed rock transformation.</li>
+          <li><strong>Grammy Winner:</strong> “Flowers” (2024) became an anthem of self-love.</li>
+          <li><strong>Live Legacy:</strong> Iconic performances at Glastonbury, MTV Unplugged, and Super Bowl pre-show.</li>
+        </ul>
+      </section>
+
+      <section class="card full-width">
+        <h2>Podcast &amp; Real Stories</h2>
+        <p>
+          In her in-depth conversation on the <strong>Joe Rogan Experience</strong>, Miley opened up about the 
+          price of early fame, vocal cord surgery after years of touring, and how she reclaimed her voice, 
+          both literally and artistically. She spoke about sobriety, meditation, and her unique approach to 
+          balancing stardom with mental peace.
+        </p>
+        <p>
+          Miley also shared hilarious anecdotes about her rescue pets, especially her beloved bulldog, <strong>Kate Moss</strong>, 
+          and how animals ground her chaotic world. Her reflections on authenticity, growth, and 
+          artistic risks feel genuine, vulnerable, and deeply inspiring.
+        </p>
+        <p class="quote">
+          “Everything that you experience ends up in your voice, the joy, the pain, the nights, the stillness.” <br> - Miley Cyrus, on voice & identity
+        </p>
+      </section>
+
+      <section class="card" style="width: 100%;">
+        <h2>Studio Albums · Visual Journey</h2>
+        <div class="gallery-grid">
+          <div class="album-item">
+            <img src="./img/albums/something beautiful.jpg" alt="Something Beautiful album cover">
+            <p><strong>Something Beautiful</strong> (2024)</p>
+          </div>
+          <div class="album-item">
+            <img src="./img/albums/endless summer vacation.jpg" alt="Endless Summer Vacation album cover">
+            <p><strong>Endless Summer Vacation</strong> (2023)</p>
+          </div>
+          <div class="album-item">
+            <img src="./img/albums/plastic hearts.jpg" alt="Plastic Hearts album cover">
+            <p><strong>Plastic Hearts</strong> (2020)</p>
+          </div>
+          <div class="album-item">
+            <img src="./img/albums/miley cyrus and her dead petz.jpg" alt="Miley Cyrus and Her Dead Petz album cover">
+            <p><strong>Miley Cyrus & Her Dead Petz</strong> (2015)</p>
+          </div>
+          <div class="album-item">
+            <img src="./img/albums/bangerz.jpg" alt="Bangerz album cover">
+            <p><strong>Bangerz</strong> (2013)</p>
+          </div>
+          <div class="album-item">
+            <img src="./img/albums/meet miley cyrus.jpg" alt="Meet Miley Cyrus album cover">
+            <p><strong>Meet Miley Cyrus</strong> (2007)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card full-width">
+        <h2>Iconic Portraits</h2>
+        <div class="photo-grid">
+          <img src="./img/1333x2000.jpg" alt="Miley radiant portrait">
+          <img src="./img/1398x2000.jpg" alt="Miley editorial photoshoot">
+          <img src="./img/1500x2000.jpg" alt="Miley live on stage energy">
+          <img src="./img/1500x2000(1).jpg" alt="Miley candid moment">
+        </div>
+      </section>
+
+      <section class="card full-width">
+        <h2>Why I Adore Her</h2>
+        <p>
+          Miley never pretends to be someone she’s not. Whether she’s performing in glittering bodysuits or 
+          sharing raw acoustic versions of her hits, she stays radically honest. For millions, she represents 
+          the courage to change, the strength to be vulnerable, and the freedom to express without apology.
+        </p>
+        <p>
+          Her advocacy for the LGBTQ+ community, mental health awareness, and animal rescue adds a layer of 
+          genuine activism. She’s not just a pop star; she’s a movement of fearless self-expression.
+        </p>
+        <p class="quote">
+          “I’m not trying to stay the same. I’m trying to grow. That’s what life is, constant evolution.” 
+        </p>
+      </section>
+    </main>
+
+    <p class="footer">
+      fan-made tribute, crafted with admiration for Miley Cyrus’s artistry & authenticity
+    </p>
+  </div>
+</body>
+</html>
