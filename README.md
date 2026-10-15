@@ -87,8 +87,8 @@ inception/
 ### Quick Start
 
 ```bash
-git clone https://github.com/itsmeyeshua/inception.git
-cd inception
+git clone [https://github.com/itsmeyeshua/1337_Inception.git]
+cd 1337_Inception
 echo "127.0.0.1 zguellou.42.fr" | sudo tee -a /etc/hosts
 mkdir -p /home/zguellou/data/{mariadb,wordpress}
 make up
